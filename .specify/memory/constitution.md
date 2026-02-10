@@ -1,50 +1,127 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+==================
+Version change: 0.0.0 → 1.0.0 (Initial adoption)
+Modified principles: N/A (Initial version)
+Added sections:
+  - Principle I: Code Quality (コード品質)
+  - Principle II: Test Standards (テスト基準)
+  - Principle III: User Experience Consistency (UX一貫性)
+  - Principle IV: Performance Requirements (パフォーマンス要件)
+  - Development Workflow section
+  - Quality Gates section
+Removed sections: None
+Templates requiring updates:
+  ✅ plan-template.md - Constitution Check section compatible
+  ✅ spec-template.md - Requirements section compatible
+  ✅ tasks-template.md - Task categorization compatible
+Follow-up TODOs: None
+-->
+
+# Kintai Management System Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Code Quality (コード品質) — NON-NEGOTIABLE
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+すべてのコードは以下の品質基準を満たさなければならない：
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- **可読性**: コードは自己文書化されなければならない。関数・変数名は意図を明確に表現すること
+- **保守性**: 単一責任原則（SRP）を厳守。1つの関数は1つの責務のみを持つ
+- **一貫性**: プロジェクト全体でコーディングスタイルを統一。Linter/Formatterの設定に従う
+- **レビュー必須**: すべてのコード変更はプルリクエストを通じてレビューされなければならない
+- **ドキュメント**: 公開API、複雑なロジック、ビジネスルールは必ずドキュメント化
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**根拠**: 勤怠管理システムは長期運用が前提であり、保守性の低いコードは技術的負債となり、
+将来の機能追加やバグ修正のコストを指数関数的に増大させる。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. Test Standards (テスト基準) — NON-NEGOTIABLE
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+テストは開発プロセスの必須要素である：
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- **テストカバレッジ**: ビジネスロジックは最低80%のカバレッジを維持
+- **テスト種別の義務化**:
+  - **単体テスト**: すべてのビジネスロジック関数に必須
+  - **統合テスト**: API エンドポイント、データベース操作に必須
+  - **E2Eテスト**: 重要なユーザーフローに必須
+- **テストファースト推奨**: 新機能は可能な限りTDD（テスト駆動開発）で実装
+- **回帰テスト**: バグ修正時は再発防止テストを追加
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**根拠**: 勤怠データは給与計算に直結するため、計算ロジックの正確性は法的・財務的責任を伴う。
+テストなしでのリリースは許容されない。
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. User Experience Consistency (UX一貫性)
+
+ユーザーエクスペリエンスの一貫性を確保する：
+
+- **UIコンポーネント**: 共通コンポーネントライブラリを使用し、UIの一貫性を維持
+- **インタラクションパターン**: 同じアクションには同じ操作方法を適用
+- **エラーメッセージ**: ユーザーフレンドリーで具体的なアクション指示を含める
+- **レスポンシブデザイン**: すべての画面はモバイル・デスクトップ両対応
+- **アクセシビリティ**: WCAG 2.1 Level AA 準拠を目標とする
+- **フィードバック**: すべての操作に対して適切なフィードバック（ローディング、成功、失敗）を提供
+
+**根拠**: 日常的に使用される勤怠システムにおいて、一貫性のないUXは操作ミスや
+入力漏れを引き起こし、業務効率を低下させる。
+
+### IV. Performance Requirements (パフォーマンス要件)
+
+システムは以下のパフォーマンス基準を満たさなければならない：
+
+- **レスポンスタイム**:
+  - API応答: p95 < 200ms（読み取り）、p95 < 500ms（書き込み）
+  - ページ読み込み: First Contentful Paint < 1.5秒
+- **同時接続**: 最低1000同時ユーザーをサポート
+- **データベースクエリ**: N+1問題を禁止。クエリ最適化を義務化
+- **バッチ処理**: 月次集計処理は営業時間外に完了
+- **監視**: すべてのエンドポイントにレスポンスタイム計測を実装
+
+**根拠**: 始業・終業時間帯にアクセスが集中する勤怠システムでは、
+ピーク時のパフォーマンス低下はユーザー体験と業務効率に直接影響する。
+
+## Development Workflow
+
+開発ワークフローは以下のプロセスに従う：
+
+1. **ブランチ戦略**: GitFlow または GitHub Flow を採用
+2. **コミットメッセージ**: Conventional Commits 形式を使用
+3. **プルリクエスト**:
+   - 変更内容の説明を必須とする
+   - 最低1名のレビュアー承認を必須とする
+   - CI/CDパイプラインの全チェック通過を必須とする
+4. **マージ条件**:
+   - すべてのテストがパス
+   - コードカバレッジが閾値以上
+   - Linter/Formatter エラーがゼロ
+
+## Quality Gates
+
+リリース前に以下の品質ゲートを通過しなければならない：
+
+| ゲート | 基準 | 必須/推奨 |
+|--------|------|-----------|
+| 単体テスト | 全テストパス | 必須 |
+| 統合テスト | 全テストパス | 必須 |
+| コードカバレッジ | ≥ 80% | 必須 |
+| 静的解析 | Critical/High エラーゼロ | 必須 |
+| セキュリティスキャン | 脆弱性ゼロ | 必須 |
+| パフォーマンステスト | 基準値クリア | 推奨 |
+| アクセシビリティ監査 | WCAG 2.1 AA 準拠 | 推奨 |
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+本憲章はプロジェクトの最上位規範として機能する：
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+- **優先順位**: 本憲章はその他すべてのガイドラインに優先する
+- **遵守義務**: すべてのPR・コードレビューは本憲章への準拠を確認しなければならない
+- **改訂手続き**:
+  1. 改訂案の提出とドキュメント化
+  2. チームレビューと承認
+  3. 移行計画の策定（破壊的変更の場合）
+  4. バージョン番号の更新
+- **バージョニング**: セマンティックバージョニング（MAJOR.MINOR.PATCH）を使用
+  - MAJOR: 原則の削除・再定義（後方互換性なし）
+  - MINOR: 新原則・セクションの追加
+  - PATCH: 明確化・誤字修正
+
+**Version**: 1.0.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-02-10
