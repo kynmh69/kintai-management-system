@@ -1,0 +1,602 @@
+openapi: 3.0.3
+info:
+  title: 勤怠管理 API
+  description: 勤怠管理アプリケーションのRESTful API仕様
+  version: 1.0.0
+  contact:
+    name: Kintai Management System
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: 開発環境
+  - url: https://api.kintai.example.com/api/v1
+    description: 本番環境
+
+tags:
+  - name: Auth
+    description: 認証関連API
+  - name: Attendance
+    description: 勤怠打刻API
+  - name: Admin
+    description: 管理者向けAPI
+
+paths:
+  /auth/login:
+    post:
+      tags:
+        - Auth
+      summary: ログイン
+      description: メールアドレスとパスワードで認証し、セッションを開始する
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: ログイン成功
+          headers:
+            Set-Cookie:
+              description: セッションCookie
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          description: 認証失敗
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/logout:
+    post:
+      tags:
+        - Auth
+      summary: ログアウト
+      description: セッションを終了する
+      operationId: logout
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: ログアウト成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/me:
+    get:
+      tags:
+        - Auth
+      summary: 現在のユーザー情報を取得
+      description: セッションに紐づくユーザー情報を返す
+      operationId: getCurrentUser
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: ユーザー情報
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /attendance/clock-in:
+    post:
+      tags:
+        - Attendance
+      summary: 出勤打刻
+      description: 現在時刻で出勤を記録する
+      operationId: clockIn
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: 出勤打刻成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceResponse'
+        '400':
+          description: 既に出勤済み
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: ALREADY_CLOCKED_IN
+                  message: 既に出勤済みです
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /attendance/clock-out:
+    post:
+      tags:
+        - Attendance
+      summary: 退勤打刻
+      description: 現在時刻で退勤を記録する
+      operationId: clockOut
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: 退勤打刻成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceResponse'
+        '400':
+          description: 出勤していない、または既に退勤済み
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                notClockedIn:
+                  summary: 出勤していない
+                  value:
+                    error:
+                      code: NOT_CLOCKED_IN
+                      message: 出勤していません
+                alreadyClockedOut:
+                  summary: 既に退勤済み
+                  value:
+                    error:
+                      code: ALREADY_CLOCKED_OUT
+                      message: 既に退勤済みです
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /attendance/today:
+    get:
+      tags:
+        - Attendance
+      summary: 今日の勤怠状態を取得
+      description: 今日の勤怠状態（未出勤/出勤中/退勤済み）と最新レコードを返す
+      operationId: getTodayAttendance
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: 今日の勤怠状態
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TodayAttendanceResponse'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /attendance/history:
+    get:
+      tags:
+        - Attendance
+      summary: 勤怠履歴を取得
+      description: 指定期間の勤怠履歴を取得する
+      operationId: getAttendanceHistory
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: year
+          in: query
+          description: 年（例：2026）
+          schema:
+            type: integer
+        - name: month
+          in: query
+          description: 月（1-12）
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 12
+        - name: page
+          in: query
+          description: ページ番号
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: 1ページあたりの件数
+          schema:
+            type: integer
+            default: 31
+            maximum: 100
+      responses:
+        '200':
+          description: 勤怠履歴
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceHistoryResponse'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /admin/employees:
+    get:
+      tags:
+        - Admin
+      summary: 従業員一覧を取得
+      description: 全従業員の一覧を取得する（管理者専用）
+      operationId: getEmployees
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: 従業員一覧
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeesResponse'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 権限なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    post:
+      tags:
+        - Admin
+      summary: 従業員を登録
+      description: 新しい従業員を登録する（管理者専用）
+      operationId: createEmployee
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateEmployeeRequest'
+      responses:
+        '201':
+          description: 従業員登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          description: 入力エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 権限なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: メールアドレス重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: EMAIL_ALREADY_EXISTS
+                  message: このメールアドレスは既に登録されています
+
+  /admin/reports:
+    get:
+      tags:
+        - Admin
+      summary: 勤怠レポートを取得
+      description: 全従業員の勤怠サマリーを取得する（管理者専用）
+      operationId: getAttendanceReport
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: year
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: month
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 12
+        - name: user_id
+          in: query
+          description: 特定ユーザーに絞り込む場合
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 勤怠レポート
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceReportResponse'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 権限なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: session_id
+
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: user@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          example: Password123
+
+    CreateEmployeeRequest:
+      type: object
+      required:
+        - email
+        - password
+        - name
+      properties:
+        email:
+          type: string
+          format: email
+          example: newuser@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          example: Password123
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: 山田太郎
+        role:
+          type: string
+          enum:
+            - employee
+            - admin
+          default: employee
+
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        email:
+          type: string
+          format: email
+          example: user@example.com
+        name:
+          type: string
+          example: 山田太郎
+        role:
+          type: string
+          enum:
+            - employee
+            - admin
+          example: employee
+        createdAt:
+          type: string
+          format: date-time
+
+    AttendanceResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        userId:
+          type: integer
+          format: int64
+        workDate:
+          type: string
+          format: date
+          example: "2026-02-10"
+        clockInAt:
+          type: string
+          format: date-time
+          example: "2026-02-10T09:00:00+09:00"
+        clockOutAt:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2026-02-10T18:00:00+09:00"
+        workDurationMinutes:
+          type: integer
+          description: 勤務時間（分）。退勤済みの場合のみ
+          nullable: true
+          example: 540
+
+    TodayAttendanceResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - not_working
+            - working
+            - finished
+          example: working
+        currentRecord:
+          $ref: '#/components/schemas/AttendanceResponse'
+        todayRecords:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttendanceResponse'
+
+    AttendanceHistoryResponse:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttendanceResponse'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        summary:
+          type: object
+          properties:
+            totalWorkDays:
+              type: integer
+              example: 20
+            totalWorkMinutes:
+              type: integer
+              example: 9600
+
+    EmployeesResponse:
+      type: object
+      properties:
+        employees:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserResponse'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+    AttendanceReportResponse:
+      type: object
+      properties:
+        period:
+          type: object
+          properties:
+            year:
+              type: integer
+              example: 2026
+            month:
+              type: integer
+              example: 2
+        employees:
+          type: array
+          items:
+            type: object
+            properties:
+              user:
+                $ref: '#/components/schemas/UserResponse'
+              summary:
+                type: object
+                properties:
+                  totalWorkDays:
+                    type: integer
+                    example: 20
+                  totalWorkMinutes:
+                    type: integer
+                    example: 9600
+                  averageWorkMinutesPerDay:
+                    type: integer
+                    example: 480
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+        totalItems:
+          type: integer
+          example: 100
+        totalPages:
+          type: integer
+          example: 5
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: ログアウトしました
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              example: INVALID_CREDENTIALS
+            message:
+              type: string
+              example: 認証に失敗しました
