@@ -1,0 +1,33 @@
+# =============================================================================
+# 勤怠管理システム - Go Linter Configuration (golangci-lint v2)
+# =============================================================================
+
+version: "2"
+
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - unused
+    - gosimple
+    - ineffassign
+    - gofmt
+    - goimports
+    - misspell
+    - unconvert
+    - goconst
+    - prealloc
+
+  settings:
+    govet:
+      enable-all: true
+    misspell:
+      locale: US
+    goconst:
+      min-len: 3
+      min-occurrences: 3

@@ -22,16 +22,16 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create backend project structure with `backend/cmd/server/main.go`, `backend/internal/` directories per plan.md
-- [ ] T002 Initialize Go module with `go mod init` in `backend/go.mod` and add Echo, Gorm, go-redis dependencies
-- [ ] T003 [P] Create frontend project structure with `npx create-next-app@14` in `frontend/` with App Router and TypeScript
-- [ ] T004 [P] Install frontend dependencies: Tailwind CSS, TanStack Query in `frontend/package.json`
-- [ ] T005 [P] Configure ESLint and Prettier for frontend in `frontend/.eslintrc.json` and `frontend/.prettierrc`
-- [ ] T006 [P] Configure golangci-lint for backend in `backend/.golangci.yml`
-- [ ] T007 Create `docker-compose.yml` with PostgreSQL, Redis, backend, frontend services
-- [ ] T008 Create `.env.example` with all required environment variables
-- [ ] T009 [P] Create `backend/Dockerfile` for Go application
-- [ ] T010 [P] Create `frontend/Dockerfile` for Next.js application
+- [X] T001 Create backend project structure with `backend/cmd/server/main.go`, `backend/internal/` directories per plan.md
+- [X] T002 Initialize Go module with `go mod init` in `backend/go.mod` and add Echo, Gorm, go-redis dependencies
+- [X] T003 [P] Create frontend project structure with `npx create-next-app@14` in `frontend/` with App Router and TypeScript
+- [X] T004 [P] Install frontend dependencies: Tailwind CSS, TanStack Query in `frontend/package.json`
+- [X] T005 [P] Configure ESLint and Prettier for frontend in `frontend/.eslintrc.json` and `frontend/.prettierrc`
+- [X] T006 [P] Configure golangci-lint for backend in `backend/.golangci.yml`
+- [X] T007 Create `docker-compose.yml` with PostgreSQL, Redis, backend, frontend services
+- [X] T008 Create `.env.example` with all required environment variables
+- [X] T009 [P] Create `backend/Dockerfile` for Go application
+- [X] T010 [P] Create `frontend/Dockerfile` for Next.js application
 
 ---
 
@@ -41,21 +41,21 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T011 Implement configuration management in `backend/internal/config/config.go` (env vars, DB, Redis settings)
-- [ ] T012 Implement PostgreSQL connection in `backend/internal/infrastructure/database/postgres.go` using Gorm
-- [ ] T013 [P] Implement Redis connection in `backend/internal/infrastructure/cache/redis.go` using go-redis
-- [ ] T014 Create User entity in `backend/internal/domain/user.go` with Gorm tags per data-model.md
-- [ ] T015 [P] Create Attendance entity in `backend/internal/domain/attendance.go` with Gorm tags per data-model.md
-- [ ] T016 Create migration `backend/migrations/000001_create_users_table.up.sql` and `.down.sql`
-- [ ] T017 [P] Create migration `backend/migrations/000002_create_attendances_table.up.sql` and `.down.sql`
-- [ ] T018 Create migration CLI in `backend/cmd/migrate/main.go` using golang-migrate
-- [ ] T019 Create seed data CLI in `backend/cmd/seed/main.go` for initial admin user
-- [ ] T020 Implement Echo server setup in `backend/cmd/server/main.go` with route groups (`/api/v1/`)
-- [ ] T021 [P] Create TypeScript types in `frontend/src/types/index.ts` matching API response schemas
-- [ ] T022 [P] Implement API client base in `frontend/src/lib/api.ts` with fetch wrapper and error handling
-- [ ] T023 Implement error response format in `backend/internal/handler/error.go` per contracts/api.yaml
-- [ ] T024 [P] Create shared UI components: Button, Input, Card in `frontend/src/components/ui/`
-- [ ] T025 [P] Configure TanStack Query provider in `frontend/src/app/layout.tsx`
+- [X] T011 Implement configuration management in `backend/internal/config/config.go` (env vars, DB, Redis settings)
+- [X] T012 Implement PostgreSQL connection in `backend/internal/infrastructure/database/postgres.go` using Gorm
+- [X] T013 [P] Implement Redis connection in `backend/internal/infrastructure/cache/redis.go` using go-redis
+- [X] T014 Create User entity in `backend/internal/domain/user.go` with Gorm tags per data-model.md
+- [X] T015 [P] Create Attendance entity in `backend/internal/domain/attendance.go` with Gorm tags per data-model.md
+- [X] T016 Create migration `backend/migrations/000001_create_users_table.up.sql` and `.down.sql`
+- [X] T017 [P] Create migration `backend/migrations/000002_create_attendances_table.up.sql` and `.down.sql`
+- [X] T018 Create migration CLI in `backend/cmd/migrate/main.go` using golang-migrate
+- [X] T019 Create seed data CLI in `backend/cmd/seed/main.go` for initial admin user
+- [X] T020 Implement Echo server setup in `backend/cmd/server/main.go` with route groups (`/api/v1/`)
+- [X] T021 [P] Create TypeScript types in `frontend/src/types/index.ts` matching API response schemas
+- [X] T022 [P] Implement API client base in `frontend/src/lib/api.ts` with fetch wrapper and error handling
+- [X] T023 Implement error response format in `backend/internal/handler/error.go` per contracts/api.yaml
+- [X] T024 [P] Create shared UI components: Button, Input, Card in `frontend/src/components/ui/`
+- [X] T025 [P] Configure TanStack Query provider in `frontend/src/app/layout.tsx`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -69,18 +69,18 @@
 
 ### Implementation for User Story 3 (認証)
 
-- [ ] T026 [US3] Implement UserRepository in `backend/internal/repository/user_repository.go` (FindByEmail, Create)
-- [ ] T027 [US3] Implement session management in `backend/internal/infrastructure/cache/session.go` (Create, Get, Delete, Refresh)
-- [ ] T028 [US3] Implement AuthService in `backend/internal/service/auth_service.go` (Login, Logout, ValidateSession)
-- [ ] T029 [US3] Implement password hashing utilities in `backend/internal/service/password.go` using bcrypt
-- [ ] T030 [US3] Implement auth middleware in `backend/internal/middleware/auth_middleware.go` (session validation, cookie handling)
-- [ ] T031 [US3] Implement AuthHandler in `backend/internal/handler/auth_handler.go` (POST /login, POST /logout, GET /me)
-- [ ] T032 [US3] Register auth routes in `backend/cmd/server/main.go`
-- [ ] T033 [P] [US3] Create LoginForm component in `frontend/src/components/auth/LoginForm.tsx`
-- [ ] T034 [P] [US3] Implement auth context in `frontend/src/lib/auth.tsx` (useAuth hook, AuthProvider)
-- [ ] T035 [US3] Create login page in `frontend/src/app/page.tsx` with LoginForm integration
-- [ ] T036 [US3] Create dashboard layout in `frontend/src/app/dashboard/layout.tsx` with auth protection
-- [ ] T037 [US3] Add logout functionality to dashboard header
+- [X] T026 [US3] Implement UserRepository in `backend/internal/repository/user_repository.go` (FindByEmail, Create)
+- [X] T027 [US3] Implement session management in `backend/internal/infrastructure/cache/session.go` (Create, Get, Delete, Refresh)
+- [X] T028 [US3] Implement AuthService in `backend/internal/service/auth_service.go` (Login, Logout, ValidateSession)
+- [X] T029 [US3] Implement password hashing utilities in `backend/internal/service/password.go` using bcrypt
+- [X] T030 [US3] Implement auth middleware in `backend/internal/middleware/auth_middleware.go` (session validation, cookie handling)
+- [X] T031 [US3] Implement AuthHandler in `backend/internal/handler/auth_handler.go` (POST /login, POST /logout, GET /me)
+- [X] T032 [US3] Register auth routes in `backend/cmd/server/main.go`
+- [X] T033 [P] [US3] Create LoginForm component in `frontend/src/components/auth/LoginForm.tsx`
+- [X] T034 [P] [US3] Implement auth context in `frontend/src/lib/auth.tsx` (useAuth hook, AuthProvider)
+- [X] T035 [US3] Create login page in `frontend/src/app/page.tsx` with LoginForm integration
+- [X] T036 [US3] Create dashboard layout in `frontend/src/app/dashboard/layout.tsx` with auth protection
+- [X] T037 [US3] Add logout functionality to dashboard header
 
 **Checkpoint**: User can login, see dashboard, and logout. Session persists across page refreshes.
 
@@ -94,16 +94,16 @@
 
 ### Implementation for User Story 1 (出勤)
 
-- [ ] T038 [US1] Implement AttendanceRepository in `backend/internal/repository/attendance_repository.go` (Create, FindLatestByUserAndDate, Update)
-- [ ] T039 [US1] Implement AttendanceService.ClockIn in `backend/internal/service/attendance_service.go` with duplicate prevention logic
-- [ ] T040 [US1] Implement AttendanceService.GetTodayStatus in `backend/internal/service/attendance_service.go`
-- [ ] T041 [US1] Implement AttendanceHandler.ClockIn in `backend/internal/handler/attendance_handler.go` (POST /attendance/clock-in)
-- [ ] T042 [US1] Implement AttendanceHandler.GetToday in `backend/internal/handler/attendance_handler.go` (GET /attendance/today)
-- [ ] T043 [US1] Register attendance routes in `backend/cmd/server/main.go`
-- [ ] T044 [P] [US1] Create ClockInButton component in `frontend/src/components/attendance/ClockInButton.tsx`
-- [ ] T045 [P] [US1] Create AttendanceStatus component in `frontend/src/components/attendance/AttendanceStatus.tsx`
-- [ ] T046 [US1] Create dashboard page in `frontend/src/app/dashboard/page.tsx` with clock-in functionality
-- [ ] T047 [US1] Add error handling for duplicate clock-in (show "既に出勤済みです" message)
+- [X] T038 [US1] Implement AttendanceRepository in `backend/internal/repository/attendance_repository.go` (Create, FindLatestByUserAndDate, Update)
+- [X] T039 [US1] Implement AttendanceService.ClockIn in `backend/internal/service/attendance_service.go` with duplicate prevention logic
+- [X] T040 [US1] Implement AttendanceService.GetTodayStatus in `backend/internal/service/attendance_service.go`
+- [X] T041 [US1] Implement AttendanceHandler.ClockIn in `backend/internal/handler/attendance_handler.go` (POST /attendance/clock-in)
+- [X] T042 [US1] Implement AttendanceHandler.GetToday in `backend/internal/handler/attendance_handler.go` (GET /attendance/today)
+- [X] T043 [US1] Register attendance routes in `backend/cmd/server/main.go`
+- [X] T044 [P] [US1] Create ClockInButton component in `frontend/src/components/attendance/ClockInButton.tsx`
+- [X] T045 [P] [US1] Create AttendanceStatus component in `frontend/src/components/attendance/AttendanceStatus.tsx`
+- [X] T046 [US1] Create dashboard page in `frontend/src/app/dashboard/page.tsx` with clock-in functionality
+- [X] T047 [US1] Add error handling for duplicate clock-in (show "既に出勤済みです" message)
 
 **Checkpoint**: Employee can clock in, see status. Duplicate clock-in is prevented with error message.
 
@@ -117,12 +117,12 @@
 
 ### Implementation for User Story 2 (退勤)
 
-- [ ] T048 [US2] Implement AttendanceService.ClockOut in `backend/internal/service/attendance_service.go` with validation logic
-- [ ] T049 [US2] Implement AttendanceHandler.ClockOut in `backend/internal/handler/attendance_handler.go` (POST /attendance/clock-out)
-- [ ] T050 [P] [US2] Create ClockOutButton component in `frontend/src/components/attendance/ClockOutButton.tsx`
-- [ ] T051 [US2] Update dashboard page with clock-out functionality in `frontend/src/app/dashboard/page.tsx`
-- [ ] T052 [US2] Add error handling for not clocked in ("出勤していません") and already clocked out ("既に退勤済みです")
-- [ ] T053 [US2] Update AttendanceStatus to show work duration after clock-out
+- [X] T048 [US2] Implement AttendanceService.ClockOut in `backend/internal/service/attendance_service.go` with validation logic
+- [X] T049 [US2] Implement AttendanceHandler.ClockOut in `backend/internal/handler/attendance_handler.go` (POST /attendance/clock-out)
+- [X] T050 [P] [US2] Create ClockOutButton component in `frontend/src/components/attendance/ClockOutButton.tsx`
+- [X] T051 [US2] Update dashboard page with clock-out functionality in `frontend/src/app/dashboard/page.tsx`
+- [X] T052 [US2] Add error handling for not clocked in ("出勤していません") and already clocked out ("既に退勤済みです")
+- [X] T053 [US2] Update AttendanceStatus to show work duration after clock-out
 
 **Checkpoint**: Full clock-in/clock-out flow works. Re-clock-in after clock-out creates new record.
 
@@ -136,13 +136,13 @@
 
 ### Implementation for User Story 4 (履歴)
 
-- [ ] T054 [US4] Implement AttendanceRepository.FindByUserAndPeriod in `backend/internal/repository/attendance_repository.go`
-- [ ] T055 [US4] Implement AttendanceService.GetHistory in `backend/internal/service/attendance_service.go` with pagination
-- [ ] T056 [US4] Implement AttendanceHandler.GetHistory in `backend/internal/handler/attendance_handler.go` (GET /attendance/history)
-- [ ] T057 [P] [US4] Create AttendanceTable component in `frontend/src/components/attendance/AttendanceTable.tsx`
-- [ ] T058 [P] [US4] Create MonthPicker component in `frontend/src/components/ui/MonthPicker.tsx`
-- [ ] T059 [US4] Create history page in `frontend/src/app/history/page.tsx` with filtering by month
-- [ ] T060 [US4] Add navigation link to history page in dashboard layout
+- [X] T054 [US4] Implement AttendanceRepository.FindByUserAndPeriod in `backend/internal/repository/attendance_repository.go`
+- [X] T055 [US4] Implement AttendanceService.GetHistory in `backend/internal/service/attendance_service.go` with pagination
+- [X] T056 [US4] Implement AttendanceHandler.GetHistory in `backend/internal/handler/attendance_handler.go` (GET /attendance/history)
+- [X] T057 [P] [US4] Create AttendanceTable component in `frontend/src/components/attendance/AttendanceTable.tsx`
+- [X] T058 [P] [US4] Create MonthPicker component in `frontend/src/components/ui/MonthPicker.tsx`
+- [X] T059 [US4] Create history page in `frontend/src/app/dashboard/history/page.tsx` with filtering by month
+- [X] T060 [US4] Add navigation link to history page in dashboard layout
 
 **Checkpoint**: Employee can view their attendance history with monthly filtering.
 
@@ -156,16 +156,16 @@
 
 ### Implementation for User Story 5 (従業員登録)
 
-- [ ] T061 [US5] Implement admin role check middleware in `backend/internal/middleware/admin_middleware.go`
-- [ ] T062 [US5] Implement UserRepository.Create in `backend/internal/repository/user_repository.go`
-- [ ] T063 [US5] Implement AdminService.CreateEmployee in `backend/internal/service/admin_service.go`
-- [ ] T064 [US5] Implement AdminService.ListEmployees in `backend/internal/service/admin_service.go` with pagination
-- [ ] T065 [US5] Implement AdminHandler in `backend/internal/handler/admin_handler.go` (GET/POST /admin/employees)
-- [ ] T066 [US5] Register admin routes with role protection in `backend/cmd/server/main.go`
-- [ ] T067 [P] [US5] Create EmployeeForm component in `frontend/src/components/admin/EmployeeForm.tsx`
-- [ ] T068 [P] [US5] Create EmployeeList component in `frontend/src/components/admin/EmployeeList.tsx`
-- [ ] T069 [US5] Create admin employees page in `frontend/src/app/admin/employees/page.tsx`
-- [ ] T070 [US5] Add admin navigation conditionally based on user role
+- [X] T061 [US5] Implement admin role check middleware in `backend/internal/middleware/auth_middleware.go` (RequireAdmin)
+- [X] T062 [US5] Implement UserRepository.Create in `backend/internal/repository/user_repository.go`
+- [X] T063 [US5] Implement AdminService.CreateEmployee in `backend/internal/service/admin_service.go`
+- [X] T064 [US5] Implement AdminService.ListEmployees in `backend/internal/service/admin_service.go` with pagination
+- [X] T065 [US5] Implement AdminHandler in `backend/internal/handler/admin_handler.go` (GET/POST /admin/employees)
+- [X] T066 [US5] Register admin routes with role protection in `backend/cmd/server/main.go`
+- [X] T067 [P] [US5] Create EmployeeForm component in `frontend/src/components/admin/EmployeeForm.tsx`
+- [X] T068 [P] [US5] Create EmployeeList component in `frontend/src/components/admin/EmployeeList.tsx`
+- [X] T069 [US5] Create admin employees page in `frontend/src/app/dashboard/admin/employees/page.tsx`
+- [X] T070 [US5] Add admin navigation conditionally based on user role
 
 **Checkpoint**: Admin can register new employees. Duplicate email returns error. New employee can login.
 
@@ -179,13 +179,13 @@
 
 ### Implementation for User Story 6 (レポート)
 
-- [ ] T071 [US6] Implement AttendanceRepository.GetSummaryByPeriod in `backend/internal/repository/attendance_repository.go`
-- [ ] T072 [US6] Implement AdminService.GetAttendanceReport in `backend/internal/service/admin_service.go`
-- [ ] T073 [US6] Implement AdminHandler.GetReports in `backend/internal/handler/admin_handler.go` (GET /admin/reports)
-- [ ] T074 [P] [US6] Create ReportSummaryCard component in `frontend/src/components/admin/ReportSummaryCard.tsx`
-- [ ] T075 [P] [US6] Create EmployeeReportTable component in `frontend/src/components/admin/EmployeeReportTable.tsx`
-- [ ] T076 [US6] Create admin reports page in `frontend/src/app/admin/reports/page.tsx` with period selection
-- [ ] T077 [US6] Add drill-down to individual employee detail
+- [X] T071 [US6] Implement AttendanceRepository.GetSummaryByPeriod in `backend/internal/repository/attendance_repository.go`
+- [X] T072 [US6] Implement AdminService.GetAttendanceReport in `backend/internal/service/admin_service.go`
+- [X] T073 [US6] Implement AdminHandler.GetReports in `backend/internal/handler/admin_handler.go` (GET /admin/reports)
+- [X] T074 [P] [US6] Create ReportSummaryCard component in `frontend/src/components/admin/ReportSummaryCard.tsx`
+- [X] T075 [P] [US6] Create EmployeeReportTable component in `frontend/src/components/admin/EmployeeReportTable.tsx`
+- [X] T076 [US6] Create admin reports page in `frontend/src/app/admin/reports/page.tsx` with period selection
+- [X] T077 [US6] Add drill-down to individual employee detail
 
 **Checkpoint**: Admin can view attendance report for all employees with summary statistics.
 
@@ -195,15 +195,15 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T078 [P] Add structured logging using zerolog in `backend/internal/infrastructure/logger/`
-- [ ] T079 [P] Add request ID middleware for tracing in `backend/internal/middleware/request_id.go`
-- [ ] T080 [P] Add CORS middleware configuration in `backend/internal/middleware/cors.go`
-- [ ] T081 [P] Add response time monitoring to all handlers
-- [ ] T082 [P] Create 404 and error pages in `frontend/src/app/not-found.tsx` and `frontend/src/app/error.tsx`
-- [ ] T083 [P] Add loading states and skeletons to all data-fetching components
-- [ ] T084 Run quickstart.md validation - verify all setup steps work
-- [ ] T085 [P] Add README.md with project overview and development instructions
-- [ ] T086 Security review: verify password hashing, session security, HTTPS in production config
+- [X] T078 [P] Add structured logging using zerolog in `backend/internal/infrastructure/logger/`
+- [X] T079 [P] Add request ID middleware for tracing in `backend/internal/middleware/request_id.go`
+- [X] T080 [P] Add CORS middleware configuration in `backend/internal/middleware/cors.go`
+- [X] T081 [P] Add response time monitoring to all handlers
+- [X] T082 [P] Create 404 and error pages in `frontend/src/app/not-found.tsx` and `frontend/src/app/error.tsx`
+- [X] T083 [P] Add loading states and skeletons to all data-fetching components
+- [X] T084 Run quickstart.md validation - verify all setup steps work
+- [X] T085 [P] Add README.md with project overview and development instructions
+- [X] T086 Security review: verify password hashing, session security, HTTPS in production config
 
 ---
 
